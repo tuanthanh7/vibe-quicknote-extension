@@ -1,0 +1,68 @@
+.workspace-selector-container {
+  position: relative;
+}
+
+.workspace-selector-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--input-bg);
+  border: 1px solid var(--border-color);
+  padding: 8px 12px;
+  border-radius: 20px;
+  color: var(--text-main);
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  text-transform: capitalize;
+}
+
+.workspace-selector-btn:hover {
+  background: var(--border-color);
+}
+
+.workspace-icon {
+  color: var(--primary);
+}
+
+.chevron {
+  color: var(--text-muted);
+  transition: transform 0.2s ease;
+}
+
+.chevron.open {
+  transform: rotate(180deg);
+}
+
+.workspace-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 180px;
+  border-radius: 12px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 100;
+}
+
+.workspace-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: var(--text-main);
+  text-transform: capitalize;
+  font-size: 14px;
+}
+
+.workspace-option:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.workspace-option.active {
+  background: var(--primary);
+  color: white;
+}

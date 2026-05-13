@@ -1,0 +1,50 @@
+.autocomplete-container {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.autocomplete-textarea {
+  width: 100%;
+  font-family: inherit;
+  resize: none;
+}
+
+.tag-suggestions {
+  position: absolute;
+  bottom: 100%; /* Default opens upwards */
+  left: 0;
+  margin-bottom: 8px;
+  background: var(--panel-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 4px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  z-index: 100;
+  min-width: 150px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* For elements where we want suggestions to drop down instead of up */
+.dropdown-down .tag-suggestions {
+  bottom: auto;
+  top: 100%;
+  margin-bottom: 0;
+  margin-top: 8px;
+}
+
+.suggestion-item {
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--text-main);
+  transition: all 0.15s ease;
+}
+
+.suggestion-item:hover, .suggestion-item.selected {
+  background: rgba(59, 130, 246, 0.15);
+  color: var(--primary);
+}

@@ -1,0 +1,238 @@
+.note-item {
+  padding: 12px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.note-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.note-item.pinned {
+  border-left: 4px solid var(--primary);
+}
+
+.note-item.selected {
+  background: rgba(59, 130, 246, 0.05);
+  border-color: var(--primary);
+}
+
+/* Compact mode for grid view */
+.note-item.compact .note-content.truncated {
+  max-height: 120px;
+  overflow: hidden;
+  position: relative;
+}
+
+.note-item.compact .note-content.truncated::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40px;
+  background: linear-gradient(transparent, var(--panel-bg));
+  pointer-events: none;
+}
+
+.expand-btn-popup {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 4px;
+  border-radius: 6px;
+  font-size: 11px;
+  margin-top: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.expand-btn-popup:hover {
+  background: var(--border-color);
+}
+
+.note-item.compact .note-image {
+  max-height: 100px;
+  object-fit: cover;
+}
+
+.note-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.note-header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.checkbox {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: transparent;
+  transition: all 0.2s;
+}
+
+.checkbox.checked {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
+
+.note-time {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.note-actions {
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.note-item:hover .note-actions {
+  opacity: 1;
+}
+
+.action-btn {
+  padding: 4px;
+  border-radius: 4px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-btn:hover {
+  background: var(--border-color);
+  color: var(--text-main);
+}
+
+.pin-btn.active {
+  color: var(--primary);
+}
+
+.delete-btn:hover {
+  color: #ef4444;
+}
+
+.note-content {
+  font-size: 14px;
+  line-height: 1.5;
+  word-wrap: break-word;
+}
+
+.edit-mode {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.edit-textarea {
+  width: 100%;
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  border-radius: 8px;
+  padding: 8px;
+  min-height: 60px;
+  font-family: inherit;
+  font-size: 14px;
+  resize: vertical;
+}
+
+.edit-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.btn-cancel, .btn-save {
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.btn-cancel {
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.btn-cancel:hover {
+  background: var(--border-color);
+  color: var(--text-main);
+}
+
+.btn-save {
+  background: var(--primary);
+  color: white;
+}
+
+.btn-save:hover {
+  background: var(--primary-hover);
+}
+
+.note-text {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.hashtag {
+  color: var(--primary);
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0 2px;
+  border-radius: 4px;
+}
+
+.hashtag:hover {
+  background: rgba(59, 130, 246, 0.1);
+}
+
+.note-image {
+  max-width: 100%;
+  border-radius: 8px;
+  display: block;
+}
+
+.note-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--primary);
+  text-decoration: none;
+  background: rgba(59, 130, 246, 0.1);
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-weight: 500;
+  word-break: break-all;
+}
+
+.note-link:hover {
+  background: rgba(59, 130, 246, 0.2);
+}
+
+.note-link span {
+  flex: 1;
+  min-width: 0;
+  word-break: break-all;
+  display: block;
+}
+
+.inline-link {
+  word-break: break-all;
+}
